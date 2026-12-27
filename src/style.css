@@ -1,0 +1,178 @@
+/* Arusin Notes — identitas Arus: teal di atas gelap, flat, tanpa gradient. */
+:root {
+  --teal: #35c4b5;
+  --teal-gelap: #0f766e;
+  --latar: #161a1e;
+  --panel: #20242a;
+  --teks: #e8ecef;
+  --redup: #9aa3ab;
+  --garis: #2c3138;
+  --bahaya: #e0655a;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--latar);
+  color: var(--teks);
+  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+  font-size: 15px;
+}
+
+.app { display: flex; height: 100vh; }
+
+/* ------------------------------------------------ sidebar */
+.sidebar {
+  width: 320px;
+  min-width: 260px;
+  display: flex;
+  flex-direction: column;
+  background: var(--panel);
+  border-right: 1px solid var(--garis);
+  padding: 16px 14px 12px;
+  gap: 12px;
+}
+
+.side-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.side-head h1 { font-size: 20px; margin: 0; font-weight: 700; }
+.side-head h1 span { color: var(--teal); }
+
+#search, #token-input {
+  width: 100%;
+  background: var(--latar);
+  border: 1px solid var(--garis);
+  border-radius: 8px;
+  color: var(--teks);
+  padding: 9px 11px;
+  font-size: 14px;
+  outline: none;
+}
+#search:focus, #token-input:focus { border-color: var(--teal-gelap); }
+
+.note-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.note-item {
+  padding: 10px 11px;
+  border-radius: 8px;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+.note-item:hover { background: var(--latar); }
+.note-item.aktif { background: var(--latar); border-color: var(--teal-gelap); }
+
+.note-title {
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.note-item .pin-tag {
+  color: var(--teal);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-right: 6px;
+}
+.note-preview {
+  color: var(--redup);
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 2px;
+}
+.note-date { color: var(--redup); font-size: 12px; margin-top: 3px; }
+
+.kosong { color: var(--redup); font-size: 14px; line-height: 1.5; margin: 4px 2px; }
+
+/* ------------------------------------------------ tombol */
+.btn {
+  background: var(--latar);
+  color: var(--teks);
+  border: 1px solid var(--garis);
+  border-radius: 8px;
+  padding: 7px 13px;
+  font-size: 14px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.btn:hover:not(:disabled) { border-color: var(--teal-gelap); }
+.btn:disabled { opacity: 0.45; cursor: default; }
+.btn-utama {
+  background: var(--teal-gelap);
+  border-color: var(--teal-gelap);
+  color: #ffffff;
+  font-weight: 600;
+}
+.btn-utama:hover:not(:disabled) { background: var(--teal); border-color: var(--teal); color: #10201d; }
+.btn-diam { color: var(--redup); }
+.btn-bahaya:hover:not(:disabled) { border-color: var(--bahaya); color: var(--bahaya); }
+
+/* ------------------------------------------------ sinkron */
+.sync-box {
+  border-top: 1px solid var(--garis);
+  padding-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.sync-status { margin: 0; font-size: 13px; color: var(--redup); line-height: 1.45; word-break: break-word; }
+.sync-status.ok { color: var(--teal); }
+.sync-status.gagal { color: var(--bahaya); }
+.sync-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.token-manual summary { cursor: pointer; color: var(--redup); font-size: 13px; }
+.token-manual .hint { color: var(--redup); font-size: 12.5px; line-height: 1.5; margin: 8px 0; }
+.token-row { display: flex; gap: 8px; }
+.token-row input { flex: 1; min-width: 0; }
+
+/* ------------------------------------------------ editor */
+.editor-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 14px 18px 10px;
+  gap: 10px;
+}
+.toolbar { display: flex; align-items: center; gap: 8px; }
+.toolbar .spacer { flex: 1; }
+.save-status { color: var(--redup); font-size: 13px; }
+
+#editor {
+  flex: 1;
+  width: 100%;
+  resize: none;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--teks);
+  font-family: inherit;
+  font-size: 16.5px;
+  line-height: 1.65;
+  padding: 6px 2px;
+}
+#editor::placeholder { color: var(--redup); }
+#editor:disabled { opacity: 0.55; }
+
+.editor-foot { color: var(--redup); font-size: 12.5px; min-height: 16px; }
+
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-thumb { background: var(--garis); border-radius: 5px; }
+::-webkit-scrollbar-track { background: transparent; }

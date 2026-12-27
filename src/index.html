@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arusin Notes</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <header class="side-head">
+        <h1>Arusin <span>Notes</span></h1>
+        <button id="btn-new" class="btn btn-utama" title="catatan baru (Ctrl+N)">+ baru</button>
+      </header>
+      <input id="search" type="search" placeholder="cari catatan..." autocomplete="off"
+             title="cari (Ctrl+F)">
+      <ul id="note-list" class="note-list"></ul>
+      <p id="list-empty" class="kosong" hidden>belum ada catatan. klik + baru buat mulai.</p>
+
+      <section class="sync-box">
+        <p id="sync-status" class="sync-status">belum masuk, catatan cuma di perangkat ini</p>
+        <div class="sync-actions">
+          <button id="btn-login" class="btn btn-utama">masuk dengan google</button>
+          <button id="btn-sync" class="btn" hidden>sinkron sekarang</button>
+          <button id="btn-logout" class="btn btn-diam" hidden>keluar</button>
+        </div>
+        <details class="token-manual">
+          <summary>pakai token manual</summary>
+          <p class="hint">token yang sama di semua perangkat = catatan yang sama.
+             minimal 16 karakter, jangan dibagikan ke siapa pun.</p>
+          <div class="token-row">
+            <input id="token-input" type="password" placeholder="tempel token di sini" autocomplete="off">
+            <button id="btn-token" class="btn">pakai</button>
+          </div>
+        </details>
+      </section>
+    </aside>
+
+    <main class="editor-wrap">
+      <div class="toolbar">
+        <span id="save-status" class="save-status">tersimpan lokal</span>
+        <span class="spacer"></span>
+        <button id="btn-pin" class="btn" disabled>sematkan</button>
+        <button id="btn-delete" class="btn btn-bahaya" disabled>hapus</button>
+      </div>
+      <textarea id="editor" placeholder="tulis di sini. baris pertama jadi judul catatan."
+                spellcheck="false" disabled></textarea>
+      <footer class="editor-foot">
+        <span id="note-meta"></span>
+      </footer>
+    </main>
+  </div>
+  <script src="main.js"></script>
+</body>
+</html>

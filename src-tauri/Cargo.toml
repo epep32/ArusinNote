@@ -1,0 +1,26 @@
+[package]
+name = "arusin-note"
+version = "0.1.0"
+description = "Arusin Notes — catatan ringan untuk Windows & Linux/ArusinOS, bagian dari ekosistem Arus."
+authors = ["epep32"]
+edition = "2021"
+
+[lib]
+name = "arusin_note_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"
