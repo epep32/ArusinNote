@@ -1,6 +1,6 @@
-//! Arusin Notes — catatan ringan (Tauri v2 + Rust, vanilla JS).
+//! Arusin Note — catatan ringan (Tauri v2 + Rust, vanilla JS).
 //! Bagian dari ekosistem Arus: ArusinOS · Arus Browser · KursorAI ·
-//! Arusin Notes.
+//! Arusin Note.
 //!
 //! Penyimpanan: satu file JSON di folder data aplikasi
 //! (`notes.json` berisi daftar catatan termasuk tombstone hapus,
@@ -417,16 +417,16 @@ fn google_auth_url(port: u16, nonce: &str, state: &str, challenge: &str) -> Stri
 /// ke `/callback` di listener yang sama. Tanpa resource eksternal,
 /// fragment langsung dibersihkan dari URL bar.
 const CALLBACK_PAGE: &str = "<!doctype html><html lang=\"id\"><head><meta charset=\"utf-8\">\
-<title>Arusin Notes</title></head><body style=\"font-family:sans-serif;background:#161a1e;\
+<title>Arusin Note</title></head><body style=\"font-family:sans-serif;background:#161a1e;\
 color:#e8ecef;padding:2rem\"><p id=\"msg\">lagi menyelesaikan login google...</p><script>\
 const h=location.hash.slice(1),q=location.search.slice(1),body=h||q;\
 history.replaceState(null,'','/');\
 const msg=document.getElementById('msg');\
-if(!body){msg.textContent='tidak ada data login dari google. balik ke Arusin Notes dan coba lagi.';}\
+if(!body){msg.textContent='tidak ada data login dari google. balik ke Arusin Note dan coba lagi.';}\
 else{fetch('/callback',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body})\
-.then(r=>{msg.textContent=r.ok?'login selesai. balik ke Arusin Notes, tab ini boleh ditutup.'\
-:'login gagal. balik ke Arusin Notes dan coba lagi.';})\
-.catch(()=>{msg.textContent='login gagal nyambung ke aplikasi. balik ke Arusin Notes dan coba lagi.';});}\
+.then(r=>{msg.textContent=r.ok?'login selesai. balik ke Arusin Note, tab ini boleh ditutup.'\
+:'login gagal. balik ke Arusin Note dan coba lagi.';})\
+.catch(()=>{msg.textContent='login gagal nyambung ke aplikasi. balik ke Arusin Note dan coba lagi.';});}\
 </script></body></html>";
 
 enum LoopbackOutcome {

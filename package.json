@@ -2,7 +2,7 @@
   "name": "arusin-note",
   "version": "0.1.0",
   "private": true,
-  "description": "Arusin Notes — catatan ringan (Tauri v2 + Rust), bagian dari ekosistem Arus. Tersimpan lokal, bisa sinkron lewat Arus Sync dengan akun Google yang sama.",
+  "description": "Arusin Note — catatan ringan (Tauri v2 + Rust), bagian dari ekosistem Arus. Tersimpan lokal, bisa sinkron lewat Arus Sync dengan akun Google yang sama.",
   "scripts": {
     "dev": "tauri dev",
     "build": "tauri build",

@@ -1,7 +1,7 @@
 [package]
 name = "arusin-note"
 version = "0.1.0"
-description = "Arusin Notes — catatan ringan untuk Windows & Linux/ArusinOS, bagian dari ekosistem Arus."
+description = "Arusin Note — catatan ringan untuk Windows & Linux/ArusinOS, bagian dari ekosistem Arus."
 authors = ["epep32"]
 edition = "2021"
 

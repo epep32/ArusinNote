@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate ikon Arusin Notes (PNG + ICO) hanya dengan stdlib.
+"""Generate ikon Arusin Note (PNG + ICO) hanya dengan stdlib.
 
 Palet Arus: latar #161a1e, panel #20242a, teal #35c4b5,
 teal gelap #0f766e, teks #e8ecef. Gambar: lembar catatan panel

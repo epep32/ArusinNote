@@ -1,7 +1,7 @@
-# Arusin Notes
+# Arusin Note
 
 Aplikasi catatan ringan buat Windows dan Linux/ArusinOS, bagian dari
-ekosistem Arus (ArusinOS · Arus Browser · KursorAI · Arusin Notes).
+ekosistem Arus (ArusinOS · Arus Browser · KursorAI · Arusin Note).
 Dibangun pakai Tauri v2 + Rust, frontend vanilla JS. Identitas Arus:
 teal `#35c4b5` / `#0f766e` di atas gelap `#161a1e` / `#20242a`.
 

@@ -1,4 +1,4 @@
-// Arusin Notes — frontend vanilla JS.
+// Arusin Note — frontend vanilla JS.
 // Data lokal + sinkron disimpan lewat Rust (file JSON di folder data
 // aplikasi). Di sini: daftar catatan, cari, edit, pin, hapus
 // (tombstone), autosave, login Google, dan merge sinkron.

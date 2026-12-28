@@ -1,4 +1,4 @@
-// Tes logika merge/judul/urutan Arusin Notes. Jalan: npm test
+// Tes logika merge/judul/urutan Arusin Note. Jalan: npm test
 // (node --test, tanpa dependensi).
 "use strict";
 const test = require("node:test");

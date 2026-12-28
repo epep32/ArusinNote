@@ -1,4 +1,4 @@
-// Tes logika Firebase Arusin Notes (payload Firestore, cap
+// Tes logika Firebase Arusin Note (payload Firestore, cap
 // 900 KB, parsing respons signIn/refresh). Jalan: npm test
 // (node --test, tanpa dependensi, tanpa jaringan).
 "use strict";

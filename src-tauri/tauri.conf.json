@@ -10,7 +10,7 @@
         "minHeight": 480,
         "minWidth": 720,
         "resizable": true,
-        "title": "Arusin Notes",
+        "title": "Arusin Note",
         "width": 1020
       }
     ],
@@ -21,7 +21,7 @@
     "active": true,
     "category": "Utility",
     "icon": ["icons/icon.png", "icons/icon.ico"],
-    "longDescription": "Arusin Notes adalah aplikasi catatan ringan (Tauri v2 + Rust) untuk Windows dan Linux/ArusinOS, bagian dari ekosistem Arus. Daftar catatan di sidebar, cari, sematkan, judul otomatis dari baris pertama, tersimpan lokal dan tersimpan otomatis. Bisa sinkron antar perangkat lewat Arus Sync dengan akun Google yang sama.",
+    "longDescription": "Arusin Note adalah aplikasi catatan ringan (Tauri v2 + Rust) untuk Windows dan Linux/ArusinOS, bagian dari ekosistem Arus. Daftar catatan di sidebar, cari, sematkan, judul otomatis dari baris pertama, tersimpan lokal dan tersimpan otomatis. Bisa sinkron antar perangkat lewat Arus Sync dengan akun Google yang sama.",
     "publisher": "epep32",
     "shortDescription": "Catatan ringan, tersimpan lokal, bisa sinkron antar perangkat.",
     "targets": ["nsis", "deb", "appimage"],
@@ -39,6 +39,6 @@
     }
   },
   "identifier": "id.epep32.arusin-note",
-  "productName": "Arusin Notes",
+  "productName": "Arusin Note",
   "version": "0.1.0"
 }
