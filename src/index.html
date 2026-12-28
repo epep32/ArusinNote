@@ -25,10 +25,14 @@
           <button id="btn-sync" class="btn" hidden>sinkron sekarang</button>
           <button id="btn-logout" class="btn btn-diam" hidden>keluar</button>
         </div>
+        <p class="hint">masuk dengan google = sinkron lewat firebase.
+           token cloudflare lama (kalau ada) tetap dipakai buat salinan
+           cadangan selama masa pindah.</p>
         <details class="token-manual">
-          <summary>pakai token manual</summary>
-          <p class="hint">token yang sama di semua perangkat = catatan yang sama.
-             minimal 16 karakter, jangan dibagikan ke siapa pun.</p>
+          <summary>pakai token manual (cloudflare)</summary>
+          <p class="hint">fallback cloudflare: token yang sama di semua
+             perangkat = catatan yang sama. minimal 16 karakter,
+             jangan dibagikan ke siapa pun.</p>
           <div class="token-row">
             <input id="token-input" type="password" placeholder="tempel token di sini" autocomplete="off">
             <button id="btn-token" class="btn">pakai</button>

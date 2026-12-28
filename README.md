@@ -16,14 +16,19 @@ teal `#35c4b5` / `#0f766e` di atas gelap `#161a1e` / `#20242a`.
 - Tersimpan otomatis (autosave) ke file JSON lokal di folder data
   aplikasi (`notes.json`), ditulis atomik biar tidak rusak kalau
   aplikasi mati di tengah simpan. Tanpa internet pun semua jalan.
-- Sinkron antar perangkat lewat server Arus Sync yang sama dengan
-  bookmark Arus Browser (`https://arus-sync.alvinor803.workers.dev`,
-  endpoint `/notes`):
-  - **Masuk dengan Google**: browser sistem kebuka buat login, lalu
-    aplikasi mengambil token sesi. Akun Google yang sama di
-    perangkat mana pun = catatan yang sama.
-  - Atau **token manual**: token yang sama di semua perangkat =
-    catatan yang sama (minimal 16 karakter).
+- Sinkron antar perangkat, utamanya lewat **Firebase**
+  (project `arusin-sync`, dokumen Firestore `users/{uid}/sync/notes`):
+  - **Masuk dengan Google** (lewat Firebase): browser sistem kebuka
+    buat login, aplikasi menerima id_token lewat listener loopback
+    `127.0.0.1`, lalu menukarnya jadi sesi Firebase. Akun Google
+    yang sama di perangkat mana pun = catatan yang sama.
+  - Server lama Cloudflare (`https://arus-sync.alvinor803.workers.dev`,
+    endpoint `/notes`) tetap dipakai sebagai **dual-write +
+    fallback** selama token lamanya ada, dan sinkron pertama
+    sesudah login Firebase memigrasi isi Cloudflare ke Firestore
+    (di-merge, ditulis, diverifikasi).
+  - Atau **token manual (Cloudflare)**: token yang sama di semua
+    perangkat = catatan yang sama (minimal 16 karakter).
   - Auto-sinkron beberapa detik sesudah catatan berubah (kalau
     sudah masuk), sinkron sekali pas aplikasi dibuka, dan tombol
     **sinkron sekarang** buat manual.
@@ -35,21 +40,27 @@ teal `#35c4b5` / `#0f766e` di atas gelap `#161a1e` / `#20242a`.
 ## Jujur soal keamanan sinkron
 
 - Catatan yang tersinkron **disimpan apa adanya di server**
-  (Cloudflare KV) dan **belum enkripsi ujung-ke-ujung (e2e)**.
+  (Firestore, dan salinannya di Cloudflare KV selama dual-write)
+  dan **belum enkripsi ujung-ke-ujung (e2e)**.
   Artinya pengelola server secara teknis bisa membaca isinya.
   Jangan taruh kata sandi atau rahasia penting di catatan yang
   disinkronkan. Catatan lokal tanpa login tidak pernah keluar dari
   perangkat.
-- Token sinkron tidak disimpan apa adanya di server: kunci datanya
-  hash SHA-256 dari token / identitas akun Google.
+- Di Cloudflare, token sinkron tidak disimpan apa adanya di
+  server: kunci datanya hash SHA-256 dari token / identitas akun.
+  Di Firebase, catatan disimpan di bawah uid akun Google dan
+  aksesnya dijaga Firestore rules.
 - Login Google masih **mode tes (testing)**: cuma akun Google yang
   didaftarkan sebagai test user di Google Cloud Console yang bisa
   masuk. Akun lain akan ditolak Google sampai aplikasinya
   diverifikasi/dipublikasikan.
-- Sesi login Google umurnya 90 hari; sesudah itu masuk lagi.
-  Catatan lokal tidak hilang gara-gara sesi kedaluwarsa.
-- Batas server: total catatan maks 2 MB per sinkron, maks 2000
-  catatan, isi satu catatan maks 200 ribu karakter.
+- Sesi Firebase diperpanjang otomatis pakai refresh token; kalau
+  refresh token-nya mati, masuk lagi. Catatan lokal tidak hilang
+  gara-gara sesi kedaluwarsa.
+- Batas ukuran: payload catatan maks 900 KB buat Firestore
+  (batas dokumen 1 MiB), turun dari 2 MB di Cloudflare. Lewat
+  batas = sinkron Firebase ditolak dengan pesan jelas sebelum
+  kirim; salinan Cloudflare (kalau tokennya ada) tetap jalan.
 
 ## Jalanin dari sumber
 
@@ -61,7 +72,7 @@ python3 scripts/make_icon.py   # bikin ikon (tidak ikut di-commit)
 npm install
 npm run tauri dev              # mode pengembangan
 npm run tauri build            # build rilis
-npm test                       # tes logika merge/judul/urutan
+npm test                       # tes merge/judul/urutan + payload firebase
 ```
 
 ## Rilis
